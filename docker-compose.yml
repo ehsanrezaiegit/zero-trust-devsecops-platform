@@ -44,6 +44,8 @@ services:
       dockerfile: Dockerfile
     container_name: devsecops-api
     read_only: true
+    volumes:
+      - vault-data:/vault/secrets:ro
     tmpfs:
       - /tmp:rw,noexec,nosuid,size=64m
     cap_drop:
