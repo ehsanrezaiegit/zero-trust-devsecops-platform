@@ -64,6 +64,17 @@ jobs:
           exit-code: "1"
           severity: CRITICAL,HIGH
 
+      - name: Export readable Trivy report on failure
+        if: failure()
+        uses: aquasecurity/trivy-action@master
+        with:
+          image-ref: zero-trust-api:${{ github.sha }}
+          format: table
+          output: trivy-table.txt
+          ignore-unfixed: "true"
+          exit-code: "0"
+          severity: CRITICAL,HIGH
+
       - name: Generate SBOM (CycloneDX)
         uses: aquasecurity/trivy-action@master
         with:
@@ -77,6 +88,13 @@ jobs:
         with:
           sarif_file: trivy-results.sarif
         continue-on-error: true
+
+      - name: Upload Trivy failure report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: trivy-debug-report
+          path: trivy-table.txt
 
       - name: Upload SBOM artifact
         if: success()
