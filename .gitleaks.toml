@@ -1,0 +1,10 @@
+title = "Zero-Trust DevSecOps Secret Scanning Policy"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "block-private-keys"
+description = "Detect private cryptographic keys"
+regex = '''-----BEGIN (RSA|EC|OPENSSH|DSA|PGP) PRIVATE KEY-----'''
+tags = ["key", "crypto"]
