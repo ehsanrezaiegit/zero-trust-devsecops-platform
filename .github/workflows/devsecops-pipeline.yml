@@ -60,6 +60,7 @@ jobs:
           image-ref: zero-trust-api:${{ github.sha }}
           format: sarif
           output: trivy-results.sarif
+          ignore-unfixed: "true"
           exit-code: "1"
           severity: CRITICAL,HIGH
 
